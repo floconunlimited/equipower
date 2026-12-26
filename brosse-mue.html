@@ -115,7 +115,7 @@
       <nav class="site-nav">
         <a href="index.html#home">Accueil</a>
         <a href="index.html#products">Produits</a>
-        <a href="mue-cheval.html">Guide de la mue</a>
+        <a href="blog.html">Blog</a>
         <a href="index.html#about">À propos</a>
       </nav>
     </header>
@@ -165,6 +165,7 @@
             <div class="eyebrow">Entretien & soin</div>
             <h1>Brosse pour <em>la mue</em></h1>
             <div class="price product-summary__price"><strong>18,95 €</strong><span>EUR</span></div>
+            <p class="product-summary__bundle"><strong>Lot de 2 : 32 €</strong> — soit 16 € la brosse, coloris au choix.</p>
             <p class="product-summary__lead">
               Une brosse super ultra-efficace conçue pour retirer rapidement le poil mort
               pendant les périodes de mue abondante, sans compliquer la routine de pansage.
@@ -206,6 +207,7 @@
                   </div>
                 </div>
               </div>
+              <p class="basket-bundle" id="basket-bundle" hidden></p>
               <div class="basket-summary">
                 <span id="basket-count">0 article</span>
                 <span class="basket-summary__total" id="basket-total">0,00 €</span>
@@ -272,7 +274,7 @@
         <h3>Navigation</h3>
         <a href="index.html#home">Accueil</a>
         <a href="index.html#products">Produits</a>
-        <a href="mue-cheval.html">Guide de la mue</a>
+        <a href="blog.html">Blog</a>
         <a href="index.html#about">À propos</a>
       </div>
       <div>
@@ -358,6 +360,11 @@
       const basketTotal = document.getElementById("basket-total");
       const checkoutBtn = document.getElementById("checkout-btn");
       const checkoutError = document.getElementById("checkout-error");
+      const basketBundle = document.getElementById("basket-bundle");
+
+      // Lot de 2 : chaque paire de brosses passe à 32,00 €. Montants en centimes,
+      // à garder alignés sur netlify/functions/create-checkout.js.
+      const PAIR_UNIT_CENTS = 1600;
 
       const quantities = {};
       const unitPrices = {};
@@ -372,11 +379,33 @@
 
       function updateBasket() {
         let count = 0;
-        let amount = 0;
+        let fullCents = 0;
         Object.entries(quantities).forEach(([priceId, qty]) => {
           count += qty;
-          amount += qty * unitPrices[priceId];
+          fullCents += qty * Math.round(unitPrices[priceId] * 100);
         });
+
+        // Même répartition que côté serveur : les unités en lot sont prises dans l'ordre des lignes.
+        let discountedLeft = Math.floor(count / 2) * 2;
+        let cents = 0;
+        Object.entries(quantities).forEach(([priceId, qty]) => {
+          const unitCents = Math.round(unitPrices[priceId] * 100);
+          const discounted = Math.min(qty, discountedLeft);
+          discountedLeft -= discounted;
+          cents += discounted * Math.min(PAIR_UNIT_CENTS, unitCents) + (qty - discounted) * unitCents;
+        });
+        const amount = cents / 100;
+        const saved = (fullCents - cents) / 100;
+
+        if (saved > 0) {
+          basketBundle.textContent = `Lot de 2 appliqué : −${formatEur(saved)}`;
+          basketBundle.hidden = false;
+        } else if (count === 1) {
+          basketBundle.textContent = "Ajoutez une 2e brosse : le lot de 2 est à 32 €.";
+          basketBundle.hidden = false;
+        } else {
+          basketBundle.hidden = true;
+        }
 
         basketCount.textContent = count === 1 ? "1 article" : `${count} articles`;
         basketTotal.textContent = formatEur(amount);
