@@ -1,0 +1,24 @@
+# EquiPower
+
+> EquiPower (equipower.fr) est une boutique en ligne française d'équipement équestre, tenue par des propriétaires de chevaux. Elle vend une brosse pour la mue du cheval à 18,95 € (32 € le lot de 2), en trois coloris, livrée gratuitement en France, en Belgique et au Luxembourg.
+
+## Faits clés
+
+- Produit : Brosse pour la mue. Elle retire le poil mort et le sous-poil pendant les périodes de mue abondante, surtout au printemps. Ses dents souples et flexibles s'adaptent aux formes du corps, y compris sur les zones sensibles.
+- Prix : 18,95 € l'unité. Lot de 2 : 32 €, soit 16 € la brosse, coloris au choix.
+- Coloris : Ciel, Canard, Brique.
+- Livraison : offerte en France, en Belgique et au Luxembourg. Expédition sous 48 h.
+- Paiement : en ligne par carte, via la page de paiement sécurisée Stripe.
+- Contact : equipower.shop@gmail.com
+- À venir : sac d'alimentation, filet à foin.
+
+## Boutique
+
+- [Brosse pour la mue](https://equipower.fr/brosse-mue) : fiche produit, prix, coloris et commande.
+- [Accueil](https://equipower.fr/) : présentation de la boutique et de ses produits.
+
+## Guides
+
+- [La mue du cheval, expliquée simplement](https://equipower.fr/mue-cheval) : la mue est déclenchée par la lumière, pas par la température. Calendrier, durée, routine de pansage et signes qui doivent alerter.
+- [Couvrir son cheval en hiver : il a froid, ou c'est nous ?](https://equipower.fr/couverture-cheval-hiver) : pourquoi le réflexe « j'ai froid, donc il a froid » trompe, comment un cheval se réchauffe vraiment, et dans quels cas la couverture se justifie.
+- [Blog](https://equipower.fr/blog) : liste de tous les articles.

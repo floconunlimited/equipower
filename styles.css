@@ -1174,6 +1174,12 @@ main {
   line-height: 1.8;
 }
 
+.guide-meta {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .guide-toc {
   padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.5rem, 3vw, 2rem);
   background: var(--panel);
