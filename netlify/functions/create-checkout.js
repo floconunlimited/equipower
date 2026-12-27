@@ -4,6 +4,17 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 // soit 16,00 € la brosse. Ces montants doivent rester alignés sur brosse-mue.html.
 const PAIR_UNIT_AMOUNT = 1600;
 
+// Seuls ces prix peuvent être commandés : ce sont les data-price-id des .basket-row de
+// brosse-mue.html. Tout identifiant de prix est public (HTML, historique git), et le
+// serveur reconstruit le montant à partir du prix récupéré : sans cette liste, un ancien
+// prix archivé (comme les prix de test à 0,01 € et 0,50 €) resterait commandable.
+// Ajouter ici tout nouveau coloris, ou temporairement un prix de test.
+const ALLOWED_PRICE_IDS = new Set([
+  'price_1Tvx2RHET94B2Jag29He7Qxi', // Ciel
+  'price_1Tvx2QHET94B2Jag9NAPrEwX', // Canard
+  'price_1Tvx2RHET94B2JagG6iwLLa8', // Brique
+]);
+
 function buildLineItems(items, prices) {
   const totalUnits = items.reduce((sum, { quantity }) => sum + quantity, 0);
   let discountedUnitsLeft = Math.floor(totalUnits / 2) * 2;
@@ -46,6 +57,10 @@ exports.handler = async (event) => {
 
   if (items.some(({ priceId, quantity }) => typeof priceId !== 'string' || !Number.isInteger(quantity) || quantity < 1)) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid items' }) };
+  }
+
+  if (items.some(({ priceId }) => !ALLOWED_PRICE_IDS.has(priceId))) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Unknown price' }) };
   }
 
   try {
